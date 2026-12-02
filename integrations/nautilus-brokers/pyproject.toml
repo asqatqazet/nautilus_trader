@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nautilus-brokers"
+version = "0.1.0"
+description = "Schwab and Longbridge equity trading adapters for NautilusTrader"
+requires-python = ">=3.12,<3.15"
+dependencies = [
+    "nautilus_trader==1.231.0",
+    "longbridge==5.6.1",
+    "schwab-py==1.6.0",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[project.scripts]
+nautilus-broker = "nautilus_brokers.cli:main"
+nautilus-schwab-login = "nautilus_brokers.schwab_login:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
